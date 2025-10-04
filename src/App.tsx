@@ -124,13 +124,21 @@ function App() {
 
   if (!user) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center p-4">
-        <div className="bg-white rounded-2xl shadow-xl p-8 w-full max-w-md">
+      <div className="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 flex items-center justify-center p-4 relative overflow-hidden">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-cyan-900/20 via-transparent to-transparent"></div>
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,_var(--tw-gradient-stops))] from-blue-900/20 via-transparent to-transparent"></div>
+
+        <div className="relative bg-slate-900/50 backdrop-blur-xl rounded-3xl shadow-2xl p-8 w-full max-w-md border border-slate-800/50">
           <div className="flex items-center justify-center mb-6">
-            <StickyNote className="w-12 h-12 text-blue-600" />
+            <div className="relative">
+              <div className="absolute inset-0 bg-cyan-500/20 blur-xl rounded-full"></div>
+              <StickyNote className="relative w-12 h-12 text-cyan-400" />
+            </div>
           </div>
-          <h1 className="text-3xl font-bold text-center mb-2 text-gray-800">Notes4U</h1>
-          <p className="text-center text-gray-600 mb-8">
+          <h1 className="text-4xl font-bold text-center mb-2 bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent">
+            Notes4U
+          </h1>
+          <p className="text-center text-slate-400 mb-8 text-sm">
             {isSignUp ? 'Create an account to start taking notes' : 'Sign in to access your notes'}
           </p>
           <form onSubmit={handleAuth} className="space-y-4">
@@ -139,7 +147,7 @@ function App() {
               placeholder="Email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full px-4 py-3 bg-slate-800/50 border border-slate-700/50 rounded-xl focus:outline-none focus:ring-2 focus:ring-cyan-500/50 focus:border-cyan-500/50 text-white placeholder-slate-500 transition-all"
               required
             />
             <input
@@ -147,12 +155,12 @@ function App() {
               placeholder="Password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full px-4 py-3 bg-slate-800/50 border border-slate-700/50 rounded-xl focus:outline-none focus:ring-2 focus:ring-cyan-500/50 focus:border-cyan-500/50 text-white placeholder-slate-500 transition-all"
               required
             />
             <button
               type="submit"
-              className="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition-colors font-semibold flex items-center justify-center gap-2"
+              className="w-full bg-gradient-to-r from-cyan-500 to-blue-500 text-white py-3 rounded-xl hover:from-cyan-400 hover:to-blue-400 transition-all font-semibold flex items-center justify-center gap-2 shadow-lg shadow-cyan-500/20"
             >
               <LogIn className="w-5 h-5" />
               {isSignUp ? 'Sign Up' : 'Sign In'}
@@ -160,7 +168,7 @@ function App() {
           </form>
           <button
             onClick={() => setIsSignUp(!isSignUp)}
-            className="w-full mt-4 text-blue-600 hover:text-blue-700 transition-colors"
+            className="w-full mt-4 text-cyan-400 hover:text-cyan-300 transition-colors text-sm"
           >
             {isSignUp ? 'Already have an account? Sign in' : "Don't have an account? Sign up"}
           </button>
@@ -170,15 +178,20 @@ function App() {
   }
 
   return (
-    <div className="h-screen flex flex-col bg-gray-50">
-      <header className="bg-white border-b px-6 py-4 flex items-center justify-between">
+    <div className="h-screen flex flex-col bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950">
+      <header className="bg-slate-900/50 backdrop-blur-xl border-b border-slate-800/50 px-6 py-4 flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <StickyNote className="w-8 h-8 text-blue-600" />
-          <h1 className="text-2xl font-bold text-gray-800">Notes4U</h1>
+          <div className="relative">
+            <div className="absolute inset-0 bg-cyan-500/20 blur-lg rounded-full"></div>
+            <StickyNote className="relative w-8 h-8 text-cyan-400" />
+          </div>
+          <h1 className="text-2xl font-bold bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent">
+            Notes4U
+          </h1>
         </div>
         <button
           onClick={handleSignOut}
-          className="flex items-center gap-2 px-4 py-2 text-gray-700 hover:bg-gray-100 rounded-lg transition-colors"
+          className="flex items-center gap-2 px-4 py-2 text-slate-300 hover:text-white hover:bg-slate-800/50 rounded-xl transition-all border border-slate-700/50"
         >
           <LogOut className="w-5 h-5" />
           Sign Out
@@ -186,23 +199,23 @@ function App() {
       </header>
 
       <div className="flex-1 flex overflow-hidden">
-        <div className="w-80 bg-white border-r flex flex-col">
-          <div className="p-4 border-b space-y-3">
+        <div className="w-80 bg-slate-900/30 backdrop-blur-xl border-r border-slate-800/50 flex flex-col">
+          <div className="p-4 border-b border-slate-800/50 space-y-3">
             <button
               onClick={createNewNote}
-              className="w-full bg-blue-600 text-white px-4 py-3 rounded-lg hover:bg-blue-700 transition-colors flex items-center justify-center gap-2 font-semibold"
+              className="w-full bg-gradient-to-r from-cyan-500 to-blue-500 text-white px-4 py-3 rounded-xl hover:from-cyan-400 hover:to-blue-400 transition-all flex items-center justify-center gap-2 font-semibold shadow-lg shadow-cyan-500/20"
             >
               <Plus className="w-5 h-5" />
               New Note
             </button>
             <div className="relative">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400" />
+              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-slate-500" />
               <input
                 type="text"
                 placeholder="Search notes..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full pl-10 pr-4 py-2 bg-slate-800/50 border border-slate-700/50 rounded-xl focus:outline-none focus:ring-2 focus:ring-cyan-500/50 focus:border-cyan-500/50 text-white placeholder-slate-500 transition-all"
               />
             </div>
           </div>
@@ -222,9 +235,12 @@ function App() {
               onClose={() => setSelectedNote(null)}
             />
           ) : (
-            <div className="h-full flex items-center justify-center text-gray-400">
+            <div className="h-full flex items-center justify-center text-slate-500">
               <div className="text-center">
-                <StickyNote className="w-16 h-16 mx-auto mb-4 opacity-50" />
+                <div className="relative inline-block mb-4">
+                  <div className="absolute inset-0 bg-cyan-500/10 blur-2xl rounded-full"></div>
+                  <StickyNote className="relative w-16 h-16 mx-auto opacity-30 text-cyan-400" />
+                </div>
                 <p className="text-xl">Select a note or create a new one</p>
               </div>
             </div>

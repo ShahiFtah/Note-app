@@ -30,7 +30,7 @@ export function NotesList({ notes, selectedNote, onSelectNote, onDeleteNote }: N
   return (
     <div className="flex flex-col h-full">
       {notes.length === 0 ? (
-        <div className="flex-1 flex items-center justify-center text-gray-400">
+        <div className="flex-1 flex items-center justify-center text-slate-500">
           <p>No notes yet. Create your first note!</p>
         </div>
       ) : (
@@ -39,26 +39,28 @@ export function NotesList({ notes, selectedNote, onSelectNote, onDeleteNote }: N
             <div
               key={note.id}
               onClick={() => onSelectNote(note)}
-              className={`p-4 border-b cursor-pointer transition-colors group ${
-                selectedNote?.id === note.id ? 'bg-blue-50' : 'hover:bg-gray-50'
+              className={`p-4 border-b border-slate-800/30 cursor-pointer transition-all group ${
+                selectedNote?.id === note.id
+                  ? 'bg-cyan-500/10 border-l-4 border-l-cyan-500'
+                  : 'hover:bg-slate-800/30 border-l-4 border-l-transparent'
               }`}
             >
               <div className="flex items-start justify-between">
                 <div className="flex-1 min-w-0">
-                  <h3 className="font-semibold text-gray-900 truncate">
+                  <h3 className="font-semibold text-white truncate">
                     {note.title || 'Untitled Note'}
                   </h3>
-                  <p className="text-sm text-gray-600 mt-1">{getPreview(note.content)}</p>
-                  <p className="text-xs text-gray-400 mt-2">{formatDate(note.updated_at)}</p>
+                  <p className="text-sm text-slate-400 mt-1">{getPreview(note.content)}</p>
+                  <p className="text-xs text-slate-600 mt-2">{formatDate(note.updated_at)}</p>
                 </div>
                 <button
                   onClick={(e) => {
                     e.stopPropagation();
                     onDeleteNote(note.id);
                   }}
-                  className="ml-2 p-2 opacity-0 group-hover:opacity-100 hover:bg-red-100 rounded-lg transition-all"
+                  className="ml-2 p-2 opacity-0 group-hover:opacity-100 hover:bg-red-500/20 rounded-lg transition-all border border-transparent hover:border-red-500/50"
                 >
-                  <Trash2 className="w-4 h-4 text-red-600" />
+                  <Trash2 className="w-4 h-4 text-red-400" />
                 </button>
               </div>
             </div>
