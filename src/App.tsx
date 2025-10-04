@@ -129,7 +129,7 @@ function App() {
           <div className="flex items-center justify-center mb-6">
             <StickyNote className="w-12 h-12 text-blue-600" />
           </div>
-          <h1 className="text-3xl font-bold text-center mb-2 text-gray-800">Notes App</h1>
+          <h1 className="text-3xl font-bold text-center mb-2 text-gray-800">Notes4U</h1>
           <p className="text-center text-gray-600 mb-8">
             {isSignUp ? 'Create an account to start taking notes' : 'Sign in to access your notes'}
           </p>
@@ -174,7 +174,7 @@ function App() {
       <header className="bg-white border-b px-6 py-4 flex items-center justify-between">
         <div className="flex items-center gap-3">
           <StickyNote className="w-8 h-8 text-blue-600" />
-          <h1 className="text-2xl font-bold text-gray-800">My Notes</h1>
+          <h1 className="text-2xl font-bold text-gray-800">Notes4U</h1>
         </div>
         <button
           onClick={handleSignOut}
