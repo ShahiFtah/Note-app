@@ -179,27 +179,27 @@ function App() {
 
   return (
     <div className="h-screen flex flex-col bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950">
-      <header className="bg-slate-900/50 backdrop-blur-xl border-b border-slate-800/50 px-6 py-4 flex items-center justify-between">
-        <div className="flex items-center gap-3">
+      <header className="bg-slate-900/50 backdrop-blur-xl border-b border-slate-800/50 px-4 md:px-6 py-4 flex items-center justify-between">
+        <div className="flex items-center gap-2 md:gap-3">
           <div className="relative">
             <div className="absolute inset-0 bg-cyan-500/20 blur-lg rounded-full"></div>
-            <StickyNote className="relative w-8 h-8 text-cyan-400" />
+            <StickyNote className="relative w-6 h-6 md:w-8 md:h-8 text-cyan-400" />
           </div>
-          <h1 className="text-2xl font-bold bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent">
+          <h1 className="text-xl md:text-2xl font-bold bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent">
             Notes4U
           </h1>
         </div>
         <button
           onClick={handleSignOut}
-          className="flex items-center gap-2 px-4 py-2 text-slate-300 hover:text-white hover:bg-slate-800/50 rounded-xl transition-all border border-slate-700/50"
+          className="flex items-center gap-2 px-3 md:px-4 py-2 text-slate-300 hover:text-white hover:bg-slate-800/50 rounded-xl transition-all border border-slate-700/50"
         >
-          <LogOut className="w-5 h-5" />
-          Sign Out
+          <LogOut className="w-4 h-4 md:w-5 md:h-5" />
+          <span className="hidden sm:inline">Sign Out</span>
         </button>
       </header>
 
       <div className="flex-1 flex overflow-hidden">
-        <div className="w-80 bg-slate-900/30 backdrop-blur-xl border-r border-slate-800/50 flex flex-col">
+        <div className={`${selectedNote ? 'hidden md:flex' : 'flex'} w-full md:w-80 bg-slate-900/30 backdrop-blur-xl border-r border-slate-800/50 flex-col`}>
           <div className="p-4 border-b border-slate-800/50 space-y-3">
             <button
               onClick={createNewNote}
@@ -227,7 +227,7 @@ function App() {
           />
         </div>
 
-        <div className="flex-1">
+        <div className={`${selectedNote ? 'flex' : 'hidden md:flex'} flex-1`}>
           {selectedNote ? (
             <NoteEditor
               note={selectedNote}
@@ -236,12 +236,12 @@ function App() {
             />
           ) : (
             <div className="h-full flex items-center justify-center text-slate-500">
-              <div className="text-center">
+              <div className="text-center px-4">
                 <div className="relative inline-block mb-4">
                   <div className="absolute inset-0 bg-cyan-500/10 blur-2xl rounded-full"></div>
                   <StickyNote className="relative w-16 h-16 mx-auto opacity-30 text-cyan-400" />
                 </div>
-                <p className="text-xl">Select a note or create a new one</p>
+                <p className="text-lg md:text-xl">Select a note or create a new one</p>
               </div>
             </div>
           )}
